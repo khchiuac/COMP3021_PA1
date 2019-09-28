@@ -21,6 +21,7 @@ class CellStack {
      */
     void push(@NotNull final FillableCell cell) {
         // TODO
+        cellStack.push(cell);
     }
 
     /**
@@ -30,6 +31,11 @@ class CellStack {
      */
     @Nullable FillableCell pop() {
         // TODO
+        ++count;
+        if (!cellStack.empty()) {
+            return cellStack.pop();
+        }
+        else return null;
     }
 
     /**
@@ -37,6 +43,8 @@ class CellStack {
      */
     int getUndoCount() {
         // TODO
+        if (count!=0) return count;
+        return 0;
     }
 
     /**
