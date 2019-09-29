@@ -53,6 +53,9 @@ public class Map {
      */
     public Map(int rows, int cols) {
         // TODO
+        this.rows = rows;
+        this.cols = cols;
+        cells = new Cell[rows][cols];
     }
 
     /**
@@ -68,6 +71,9 @@ public class Map {
      */
     public Map(int rows, int cols, @NotNull Cell[][] cells) {
         // TODO
+        this.rows = rows;
+        this.cols = cols;
+        this.cells = cells;
     }
 
     /**
