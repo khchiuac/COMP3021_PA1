@@ -124,6 +124,18 @@ public class Map {
      */
     boolean tryPlacePipe(int row, int col, @NotNull Pipe p) {
         // TODO
+        /*
+        // check the coordinate is within bounds
+        if (row<0 || row>=rows) return false;
+        if (col<0 || col>=cols) return false;
+
+        // check the coordinate is not occupied by Wall or TerminationCell
+        if ((cells[row][col] instanceof Wall) || (cells[row][col] instanceof TerminationCell)) return false;
+        else if (cells[row][col] instanceof FillableCell) {
+
+        }
+         */
+        return false;
     }
 
     /**
