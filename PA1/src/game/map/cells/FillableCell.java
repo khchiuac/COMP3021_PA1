@@ -45,11 +45,8 @@ public class FillableCell extends Cell implements MapElement {
      */
     public @NotNull Optional<Pipe> getPipe() {
         // TODO
-        if (pipe!=null) {
-            Optional<Pipe> op = Optional.of(pipe);
-            return op;
-        }
-        else throw new NullPointerException("There's no pipe in the cell!");
+        Optional<Pipe> op = Optional.ofNullable(pipe);
+        return op;
     }
 
     /**
