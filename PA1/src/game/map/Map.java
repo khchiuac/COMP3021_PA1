@@ -124,18 +124,23 @@ public class Map {
      */
     boolean tryPlacePipe(int row, int col, @NotNull Pipe p) {
         // TODO
-        /*
         // check the coordinate is within bounds
         if (row<0 || row>=rows) return false;
         if (col<0 || col>=cols) return false;
 
-        // check the coordinate is not occupied by Wall or TerminationCell
-        if ((cells[row][col] instanceof Wall) || (cells[row][col] instanceof TerminationCell)) return false;
-        else if (cells[row][col] instanceof FillableCell) {
-
+        // check the target cell is a FillableCell
+        if (!(cells[row][col] instanceof FillableCell)) return false;
+        else {
+            FillableCell thisCell = (FillableCell)(cells[row][col]);
+            // the FillableCell is not occupied
+            if (thisCell.getPipe().isEmpty()){
+                cells[row][col] = new FillableCell(cells[row][col].coord, p);
+                return true;
+            }
+            // the FillableCell is occupied
+            else return false;
         }
-         */
-        return false;
+        // return false;
     }
 
     /**
