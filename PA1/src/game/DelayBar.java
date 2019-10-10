@@ -25,6 +25,7 @@ class DelayBar {
      */
     void countdown() {
         // TODO
+        --currentValue;
     }
 
     /**
