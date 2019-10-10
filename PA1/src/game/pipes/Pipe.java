@@ -44,7 +44,7 @@ public class Pipe implements MapElement {
      * @return List of connections for this pipe.
      * @throws IllegalStateException if {@code this} pipe cannot be identified.
      */
-    public @NotNull Direction[] getConnections() {
+    public @NotNull Direction[] getConnections() throws IllegalStateException{
         // TODO
         ArrayList<Direction> connections = new ArrayList<>();
         if (shape==Shape.HORIZONTAL) {
@@ -71,12 +71,13 @@ public class Pipe implements MapElement {
             connections.add(Direction.DOWN);
             connections.add(Direction.RIGHT);
         }
-        else { // if (shape==Shape.CROSS)
+        else if (shape==Shape.CROSS) { // if (shape==Shape.CROSS)
             connections.add(Direction.UP);
             connections.add(Direction.DOWN);
             connections.add(Direction.LEFT);
             connections.add(Direction.RIGHT);
         }
+        else throw new IllegalStateException("This pipe can't be identified.");
         Direction[] connectionsArray = new Direction[connections.size()];
         connections.toArray(connectionsArray);
         return connectionsArray;
@@ -122,7 +123,7 @@ public class Pipe implements MapElement {
      * @return Pipe identified by the string.
      * @throws IllegalArgumentException if the String does not represent a known pipe.
      */
-    public static @NotNull Pipe fromString(@NotNull String rep) {
+    public static @NotNull Pipe fromString(@NotNull String rep) throws IllegalArgumentException{
         // TODO
         if (rep.equals("TL")) return (new Pipe(Shape.TOP_LEFT));
         else if (rep.equals("TR")) return (new Pipe(Shape.TOP_RIGHT));
