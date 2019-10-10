@@ -73,7 +73,12 @@ public class Map {
         // TODO
         this.rows = rows;
         this.cols = cols;
-        this.cells = cells;
+        this.cells = new Cell[rows][cols];
+        for (int i=0; i<rows; ++i) {
+            for (int j=0; j<cols; ++j) {
+                this.cells[i][j] = cells[i][j];
+            }
+        }
     }
 
     /**

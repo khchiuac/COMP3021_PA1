@@ -65,7 +65,7 @@ class CellStackTestSample {
     void givenStack_whenPop_incUndoCount() {
         int originalCount = stack.getUndoCount();
 
-        stack.push(new FillableCell(new Coordinate(0, 0)));
+        stack.push(new FillableCell(new Coordinate(0, 0), new Pipe(Pipe.Shape.CROSS)));
         stack.pop();
 
         assertEquals(originalCount + 1, stack.getUndoCount());
