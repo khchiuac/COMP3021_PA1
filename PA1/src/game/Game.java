@@ -122,7 +122,16 @@ public class Game {
      */
     public boolean undoStep() {
         // TODO
-        return false;
+        FillableCell thisCell = cellStack.pop(); // cell stack (undo count also updated)
+        if (thisCell!=null) { // there are cells to undo
+            Coordinate thisCoord = thisCell.coord;
+            map.undo(thisCoord); // map
+            pipeQueue.undo(thisCell.getPipe().get());// pipe queue
+            // delay bar, no update
+            ++ numOfSteps;
+            return true;
+        }
+        else return false;
     }
 
     /**
@@ -146,6 +155,7 @@ public class Game {
      */
     public void updateState() {
         // TODO
+        map.fillTiles(delayBar.distance());
     }
 
     /**
@@ -155,7 +165,7 @@ public class Game {
      */
     public boolean hasWon() {
         // TODO
-        return false;
+        return (map.checkPath());
     }
 
     /**
@@ -169,7 +179,7 @@ public class Game {
      */
     public boolean hasLost() {
         // TODO
-        return false;
+        return (map.hasLost());
     }
 
     /**
@@ -177,6 +187,6 @@ public class Game {
      */
     public int getNumOfSteps() {
         // TODO
-        return 0;
+        return numOfSteps;
     }
 }
