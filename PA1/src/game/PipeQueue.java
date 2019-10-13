@@ -30,6 +30,8 @@ class PipeQueue {
      */
     PipeQueue() {
         // TODO
+        pipeQueue = new LinkedList<Pipe>();
+        for (int i=0; i<MAX_GEN_LENGTH; ++i) pipeQueue.add(generateNewPipe());
     }
 
     /**
@@ -44,6 +46,8 @@ class PipeQueue {
      */
     PipeQueue(@Nullable List<Pipe> pipes) {
         // TODO
+        pipeQueue = new LinkedList<Pipe>();
+        for (int i=0; i<MAX_GEN_LENGTH; ++i) pipeQueue.add(pipes.get(i));
     }
 
     /**
@@ -54,6 +58,8 @@ class PipeQueue {
      */
     @NotNull Pipe peek() {
         // TODO
+        if (pipeQueue.size()==0) throw new IllegalStateException("No pipes in the queus");
+        else return pipeQueue.peek();
     }
 
     /**
@@ -64,6 +70,8 @@ class PipeQueue {
      */
     void consume() {
         // TODO
+        pipeQueue.removeLast();
+        if (pipeQueue.size()<MAX_GEN_LENGTH) pipeQueue.add(generateNewPipe());
     }
 
     /**
@@ -73,6 +81,7 @@ class PipeQueue {
      */
     void undo(@NotNull final Pipe pipe) {
         // TODO
+        pipeQueue.addFirst(pipe);
     }
 
     /**
@@ -97,5 +106,16 @@ class PipeQueue {
      */
     @NotNull private static Pipe generateNewPipe() {
         // TODO
+        Random rand = new Random();
+        int rand_num = rand.nextInt(7);
+        switch (rand_num){
+            case 0: return (new Pipe(Pipe.Shape.HORIZONTAL));
+            case 1: return (new Pipe(Pipe.Shape.VERTICAL));
+            case 2: return (new Pipe(Pipe.Shape.TOP_LEFT));
+            case 3: return (new Pipe(Pipe.Shape.TOP_RIGHT));
+            case 4: return (new Pipe(Pipe.Shape.BOTTOM_LEFT));
+            case 5: return (new Pipe(Pipe.Shape.BOTTOM_RIGHT));
+            default: return (new Pipe(Pipe.Shape.CROSS));
+        }
     }
 }
