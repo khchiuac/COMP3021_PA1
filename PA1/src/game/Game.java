@@ -32,6 +32,9 @@ public class Game {
      */
     public Game(int rows, int cols) {
         // TODO
+        map = new Map(rows, cols);
+        delayBar = new DelayBar(0);
+        pipeQueue = new PipeQueue();
     }
 
     /**
@@ -45,6 +48,9 @@ public class Game {
      */
     public Game(int rows, int cols, int delay, @NotNull Cell[][] cells, @Nullable List<Pipe> pipes) {
         // TODO
+        map = new Map(rows, cols, cells);
+        delayBar = new DelayBar(delay);
+        pipeQueue = new PipeQueue(pipes);
     }
 
     /**
@@ -81,6 +87,16 @@ public class Game {
      */
     public boolean placePipe(int row, char col) {
         // TODO
+        Coordinate coord = new Coordinate(row, col);
+        Pipe newPipe = pipeQueue.peek();
+        if (map.tryPlacePipe(coord, newPipe)==true) { // succeed, update others
+            pipeQueue.consume(); // pipe queue
+            delayBar.countdown(); // delay bar
+            cellStack.push(new FillableCell(coord, newPipe)); // cell stack (not sure about this line)
+            ++numOfSteps; // number of steps
+            return true;
+        }
+        else return false;
     }
 
     /**
@@ -88,6 +104,8 @@ public class Game {
      */
     public void skipPipe() {
         // TODO
+        ++numOfSteps;
+        pipeQueue.consume();
     }
 
     /**
@@ -104,6 +122,7 @@ public class Game {
      */
     public boolean undoStep() {
         // TODO
+        return false;
     }
 
     /**

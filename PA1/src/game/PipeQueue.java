@@ -70,7 +70,7 @@ class PipeQueue {
      */
     void consume() {
         // TODO
-        pipeQueue.removeLast();
+        pipeQueue.removeFirst();
         if (pipeQueue.size()<MAX_GEN_LENGTH) pipeQueue.add(generateNewPipe());
     }
 
