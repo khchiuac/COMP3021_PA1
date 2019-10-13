@@ -196,6 +196,11 @@ public class Map {
      */
     public void undo(@NotNull final Coordinate coord) {
         // TODO
+        Cell thisCell = cells[coord.row][coord.col];
+        if (!(thisCell instanceof  FillableCell)) throw new IllegalArgumentException("The cell is not an instance of FillableCell");
+        else {
+            thisCell = new FillableCell(coord);
+        }
     }
 
     /**
