@@ -38,7 +38,7 @@ class DelayBar {
      */
     int distance() {
         // TODO
-        return initialValue-Math.abs(currentValue);
+        return Math.abs(currentValue);
     }
 
     void display() {

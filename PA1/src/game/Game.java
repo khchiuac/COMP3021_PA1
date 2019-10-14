@@ -33,7 +33,7 @@ public class Game {
     public Game(int rows, int cols) {
         // TODO
         map = new Map(rows, cols);
-        delayBar = new DelayBar(0);
+        delayBar = new DelayBar(5);
         pipeQueue = new PipeQueue();
     }
 

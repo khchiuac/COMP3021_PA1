@@ -47,7 +47,9 @@ class PipeQueue {
     PipeQueue(@Nullable List<Pipe> pipes) {
         // TODO
         pipeQueue = new LinkedList<Pipe>();
-        for (int i=0; i<MAX_GEN_LENGTH; ++i) pipeQueue.add(pipes.get(i));
+        for (Pipe p:pipes) {
+            pipeQueue.add(p);
+        }
     }
 
     /**

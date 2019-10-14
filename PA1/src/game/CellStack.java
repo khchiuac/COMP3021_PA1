@@ -33,7 +33,10 @@ class CellStack {
         // TODO
         ++count;
         if (!cellStack.empty()) {
-            return cellStack.pop();
+            if (cellStack.peek().getPipe().get().getFilled()) {
+                return cellStack.pop();
+            }
+            else return null;
         }
         else return null;
     }

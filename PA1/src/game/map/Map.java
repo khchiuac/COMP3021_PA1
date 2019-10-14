@@ -71,12 +71,15 @@ public class Map {
      */
     public Map(int rows, int cols, @NotNull Cell[][] cells) {
         // TODO
-        this.rows = rows;
-        this.cols = cols;
-        this.cells = new Cell[rows][cols];
-        for (int i=0; i<rows; ++i) {
-            for (int j=0; j<cols; ++j) {
-                this.cells[i][j] = cells[i][j];
+        if (rows<3 || cols<3) throw new IllegalArgumentException("# of rows < 3 or # cols < 3");
+        else {
+            this.rows = rows;
+            this.cols = cols;
+            this.cells = new Cell[rows][cols];
+            for (int i = 0; i < rows; ++i) {
+                for (int j = 0; j < cols; ++j) {
+                    this.cells[i][j] = cells[i][j];
+                }
             }
         }
     }
