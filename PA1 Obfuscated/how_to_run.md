@@ -44,7 +44,7 @@ Make sure you have successfully configured Java 12.
 
 To run PA1, you can open a terminal at current folder and type the following command:
 ```
-java -jar PA1_obfuscated.jar
+java -jar PA1_obfuscated
 ```
 
 For other running ways, e.g., input a map, please refer to the README file in the project folder.

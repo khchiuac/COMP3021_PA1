@@ -87,7 +87,8 @@ public class Game {
      */
     public boolean placePipe(int row, char col) {
         // TODO
-        Coordinate coord = new Coordinate(row, col);
+        int thisCol = (int)(Character.toUpperCase(col)-'A'+1);
+        Coordinate coord = new Coordinate(row, thisCol);
         Pipe newPipe = pipeQueue.peek();
         if (map.tryPlacePipe(coord, newPipe)==true) { // succeed, update others
             pipeQueue.consume(); // pipe queue

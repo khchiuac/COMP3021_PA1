@@ -53,9 +53,82 @@ public class Map {
      */
     public Map(int rows, int cols) {
         // TODO
-        this.rows = rows;
-        this.cols = cols;
-        cells = new Cell[rows][cols];
+        if (rows<3 || cols<3) throw new IllegalArgumentException("# of rows < 3 or # cols < 3");
+        else {
+            this.rows = rows;
+            this.cols = cols;
+            cells = new Cell[rows][cols];
+            // create the map
+            for (int i=0; i<rows; ++i) {
+                for (int j=0; j<cols; ++j) {
+                    Coordinate coord = new Coordinate(i, j);
+                    if (i == 0 || i == rows - 1 || j == 0 || j == cols - 1) {
+                        cells[i][j] = Cell.fromChar('W', coord, null);
+                    }
+                    else cells[i][j] = Cell.fromChar('.', coord, null);
+                }
+            }
+            Random rand = new Random();
+
+            // create sourceCell
+            int sourceCellType = rand.nextInt(4); // Pointing up, down, left and right
+            int sourceCellRow = rand.nextInt(rows-2)+1;
+            int sourceCellCol = rand.nextInt(cols-2)+1;
+            Coordinate sourceCoord = null;
+            switch (sourceCellType) {
+                case 0: // pointing up, can't be at row 1
+                    if (sourceCellRow==1) ++sourceCellRow;
+                    sourceCoord = new Coordinate(sourceCellRow, sourceCellCol);
+                    sourceCell = new TerminationCell(sourceCoord, Direction.UP, TerminationCell.Type.SOURCE);
+                    cells[sourceCellRow][sourceCellCol] = sourceCell;
+                    break;
+                case 1: // pointing down, can't be at row (rows-2)
+                    if (sourceCellRow==rows-2) --sourceCellRow;
+                    sourceCoord = new Coordinate(sourceCellRow, sourceCellCol);
+                    sourceCell = new TerminationCell(sourceCoord, Direction.DOWN, TerminationCell.Type.SOURCE);
+                    cells[sourceCellRow][sourceCellCol] = sourceCell;
+                    break;
+                case 2: // pointing left, can't be at col 1
+                    if (sourceCellCol==1) ++sourceCellCol;
+                    sourceCoord = new Coordinate(sourceCellRow, sourceCellCol);
+                    sourceCell = new TerminationCell(sourceCoord, Direction.LEFT, TerminationCell.Type.SOURCE);
+                    cells[sourceCellRow][sourceCellCol] = sourceCell;
+                    break;
+                default: // pointing right, can't be at col (cols-2)
+                    if (sourceCellCol==cols-2) --sourceCellCol;
+                    sourceCoord = new Coordinate(sourceCellRow, sourceCellCol);
+                    sourceCell = new TerminationCell(sourceCoord, Direction.RIGHT, TerminationCell.Type.SOURCE);
+                    cells[sourceCellRow][sourceCellCol] = sourceCell;
+                    break;
+            }
+
+            // create sinkCell
+            int sinkCellType = rand.nextInt(4);
+            int possibleRow = rand.nextInt(rows-2)+1;
+            int possibleCol = rand.nextInt(cols-2)+1;
+            Coordinate sinkCoord = null;
+            switch (sinkCellType) {
+                case 0: // row 0, pointing up
+                    sinkCoord = new Coordinate(0, possibleCol);
+                    sinkCell = new TerminationCell(sinkCoord, Direction.UP, TerminationCell.Type.SINK);
+                    cells[0][possibleCol] = sinkCell;
+                    break;
+                case 1: // row (rows-1), pointing down
+                    sinkCoord = new Coordinate(rows-1, possibleCol);
+                    sinkCell = new TerminationCell(sinkCoord, Direction.DOWN, TerminationCell.Type.SINK);
+                    cells[rows-1][possibleCol] = sinkCell;
+                    break;
+                case 2: // col 0, pointing left
+                    sinkCoord = new Coordinate(possibleRow, 0);
+                    sinkCell = new TerminationCell(sinkCoord, Direction.LEFT, TerminationCell.Type.SINK);
+                    cells[possibleRow][0] = sinkCell;
+                    break;
+                default: // col (cols-1), pointing right
+                    sinkCoord = new Coordinate(possibleRow, cols-1);
+                    sinkCell = new TerminationCell(sinkCoord, Direction.RIGHT, TerminationCell.Type.SINK);
+                    cells[possibleRow][cols-1] = sinkCell;
+            }
+        }
     }
 
     /**
@@ -75,10 +148,14 @@ public class Map {
         else {
             this.rows = rows;
             this.cols = cols;
-            this.cells = new Cell[rows][cols];
-            for (int i = 0; i < rows; ++i) {
-                for (int j = 0; j < cols; ++j) {
-                    this.cells[i][j] = cells[i][j];
+            this.cells = cells;
+            // sourceCell & sinkCell
+            for (int i=0; i<rows; ++i) {
+                for (int j=0; j<cols; ++j) {
+                    if (cells[i][j] instanceof TerminationCell) {
+                        TerminationCell thisTerminationCell = (TerminationCell) cells[i][j];
+                        sourceCell = new TerminationCell(thisTerminationCell.coord, thisTerminationCell.pointingTo, thisTerminationCell.type);
+                    }
                 }
             }
         }
