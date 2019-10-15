@@ -23,8 +23,8 @@ public class Map {
     @NotNull
     final Cell[][] cells;
 
-    private TerminationCell sourceCell;
-    private TerminationCell sinkCell;
+    public TerminationCell sourceCell;
+    public TerminationCell sinkCell;
 
 
     /**
@@ -55,6 +55,8 @@ public class Map {
         // TODO
         if (rows<3 || cols<3) throw new IllegalArgumentException("# of rows < 3 or # cols < 3");
         else {
+            rows += 2;
+            cols += 2;
             this.rows = rows;
             this.cols = cols;
             cells = new Cell[rows][cols];
@@ -154,7 +156,10 @@ public class Map {
                 for (int j=0; j<cols; ++j) {
                     if (cells[i][j] instanceof TerminationCell) {
                         TerminationCell thisTerminationCell = (TerminationCell) cells[i][j];
-                        sourceCell = new TerminationCell(thisTerminationCell.coord, thisTerminationCell.pointingTo, thisTerminationCell.type);
+                        if (thisTerminationCell.type==TerminationCell.Type.SOURCE)
+                            sourceCell = new TerminationCell(thisTerminationCell.coord, thisTerminationCell.pointingTo, thisTerminationCell.type);
+                        else
+                            sinkCell = new TerminationCell(thisTerminationCell.coord, thisTerminationCell.pointingTo, thisTerminationCell.type);
                     }
                 }
             }
@@ -303,6 +308,32 @@ public class Map {
      */
     public void fillTiles(int distance) {
         // TODO
+        fillBeginTile(); // fill the source tile
+        if (distance!=0) {
+            Direction sourceDirection = sourceCell.pointingTo;
+            Coordinate offset = sourceDirection.getOffset();
+            Coordinate pointed = sourceCell.coord.add(offset);
+            if (cells[pointed.row][pointed.col] instanceof FillableCell) {
+                if (Arrays.asList(((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().getConnections()).contains(sourceDirection.getOpposite())) {
+                    ((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().setFilled();
+                    filledTiles.add(pointed);
+                }
+            }
+            if (distance>1) { // loop through all the filled tiles
+                for (Coordinate filledCoord : filledTiles) {
+                    for (Direction pointedDirection : ((FillableCell)cells[filledCoord.row][filledCoord.col]).getPipe().get().getConnections()) {
+                        offset = pointedDirection.getOffset();
+                        pointed = filledCoord.add(offset);
+                        if (cells[pointed.row][pointed.col] instanceof FillableCell && (((FillableCell)cells[pointed.row][pointed.col]).getPipe().isPresent()) && (!filledTiles.contains(pointed))) {
+                            if (Arrays.asList(((FillableCell)cells[pointed.row][pointed.col]).getPipe().get().getConnections()).contains(pointedDirection.getOpposite())) {
+                                ((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().setFilled();
+                                filledTiles.add(pointed);
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     /**
