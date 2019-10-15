@@ -316,7 +316,7 @@ public class Map {
             Direction sourceDirection = sourceCell.pointingTo;
             Coordinate offset = sourceDirection.getOffset();
             Coordinate pointed = sourceCell.coord.add(offset);
-            if (cells[pointed.row][pointed.col] instanceof FillableCell && (((FillableCell) cells[pointed.row][pointed.col]).getPipe().isPresent()) && (!filledTiles.contains(pointed))) {
+            if ((cells[pointed.row][pointed.col] instanceof FillableCell) && (((FillableCell) cells[pointed.row][pointed.col]).getPipe().isPresent()) && (!filledTiles.contains(pointed))) {
                 if (Arrays.asList(((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().getConnections()).contains(sourceDirection.getOpposite())) {
                     if (!((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().getFilled()) // when the tile is not filled
                         ((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().setFilled();
@@ -329,7 +329,7 @@ public class Map {
                         for (Direction pointedDirection : ((FillableCell) cells[filledCoord.row][filledCoord.col]).getPipe().get().getConnections()) {
                             offset = pointedDirection.getOffset();
                             pointed = filledCoord.add(offset);
-                            if (cells[pointed.row][pointed.col] instanceof FillableCell && (((FillableCell) cells[pointed.row][pointed.col]).getPipe().isPresent()) && (!filledTiles.contains(pointed))) {
+                            if ((cells[pointed.row][pointed.col] instanceof FillableCell) && (((FillableCell) cells[pointed.row][pointed.col]).getPipe().isPresent()) && (!filledTiles.contains(pointed))) {
                                 if (Arrays.asList(((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().getConnections()).contains(pointedDirection.getOpposite())) {
                                     if (!((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().getFilled())
                                         ((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().setFilled();
@@ -344,6 +344,29 @@ public class Map {
         postFilledTiles = filledTiles.size();
     }
 
+    // for storing checked tiles, used in checkPath() and helper function checkCell()
+    @NotNull
+    private final Set<Coordinate> checkedTiles = new HashSet<>();
+
+    // helper function for checking a Fillable cell, used in checkPath()
+    public boolean checkCell(Coordinate coord) {
+        for (Direction pointedDirection : ((FillableCell)cells[coord.row][coord.col]).getPipe().get().getConnections()) { // for all the cells pointing at by the pipe in this cell
+            Coordinate offset = pointedDirection.getOffset();
+            Coordinate pointed = coord.add(offset); // the coordinate of the pointed cell
+            if ((cells[pointed.row][pointed.col] instanceof TerminationCell) && (!pointed.equals(sourceCell.coord))) return true;
+            else if ((cells[pointed.row][pointed.col] instanceof FillableCell) && (!checkedTiles.contains(pointed))) { // when the pointed cell is unchecked before
+                FillableCell pointedCell = (FillableCell)cells[pointed.row][pointed.col];
+                if (pointedCell.getPipe().isPresent()) { // when the cell is not empty, pipe inside
+                    if (Arrays.asList(((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().getConnections()).contains(pointedDirection.getOpposite())) {
+                        checkedTiles.add(coord); // this cell is checked!
+                        return checkCell(pointed);
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
     /**
      * Checks whether there exists a path from {@code sourceCell} to {@code sinkCell}.
      * 
@@ -356,6 +379,17 @@ public class Map {
      */
     public boolean checkPath() {
         // TODO
+        checkedTiles.clear();
+        Direction sourceDirection = sourceCell.pointingTo;
+        Coordinate offset = sourceDirection.getOffset();
+        Coordinate pointed = sourceCell.coord.add(offset);
+        if (cells[pointed.row][pointed.col] instanceof TerminationCell) return true; // when the source cell points directly at the sink cell
+        else if (cells[pointed.row][pointed.col] instanceof FillableCell) {
+            if (((FillableCell)cells[pointed.row][pointed.col]).getPipe().isEmpty()) return false; // when the source cell points at an empty cell
+            else if (Arrays.asList(((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().getConnections()).contains(sourceDirection.getOpposite())) { // connected
+                return checkCell(pointed);
+            }
+        }
         return false;
     }
 
