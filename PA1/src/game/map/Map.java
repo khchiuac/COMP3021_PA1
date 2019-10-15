@@ -36,6 +36,7 @@ public class Map {
      * You can use this variable to implement the {@link Map#fillTiles} method, but it is not necessary
      */
     private int prevFilledTiles = 0;
+    private int postFilledTiles = 0;
     /**
      * You can use this variable to implement the {@link Map#fillTiles} method, but it is not necessary
      */
@@ -282,9 +283,9 @@ public class Map {
     public void undo(@NotNull final Coordinate coord) {
         // TODO
         Cell thisCell = cells[coord.row][coord.col];
-        if (!(thisCell instanceof  FillableCell)) throw new IllegalArgumentException("The cell is not an instance of FillableCell");
+        if (!(thisCell instanceof FillableCell)) throw new IllegalArgumentException("The cell is not an instance of FillableCell");
         else {
-            thisCell = new FillableCell(coord);
+            cells[coord.row][coord.col] = new FillableCell(coord);
         }
     }
 
@@ -309,31 +310,38 @@ public class Map {
     public void fillTiles(int distance) {
         // TODO
         fillBeginTile(); // fill the source tile
+        prevFilledTiles = filledTiles.size();
+        filledTiles.clear();
         if (distance!=0) {
             Direction sourceDirection = sourceCell.pointingTo;
             Coordinate offset = sourceDirection.getOffset();
             Coordinate pointed = sourceCell.coord.add(offset);
-            if (cells[pointed.row][pointed.col] instanceof FillableCell) {
+            if (cells[pointed.row][pointed.col] instanceof FillableCell && (((FillableCell) cells[pointed.row][pointed.col]).getPipe().isPresent()) && (!filledTiles.contains(pointed))) {
                 if (Arrays.asList(((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().getConnections()).contains(sourceDirection.getOpposite())) {
-                    ((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().setFilled();
+                    if (!((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().getFilled()) // when the tile is not filled
+                        ((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().setFilled();
                     filledTiles.add(pointed);
                 }
             }
             if (distance>1) { // loop through all the filled tiles
-                for (Coordinate filledCoord : filledTiles) {
-                    for (Direction pointedDirection : ((FillableCell)cells[filledCoord.row][filledCoord.col]).getPipe().get().getConnections()) {
-                        offset = pointedDirection.getOffset();
-                        pointed = filledCoord.add(offset);
-                        if (cells[pointed.row][pointed.col] instanceof FillableCell && (((FillableCell)cells[pointed.row][pointed.col]).getPipe().isPresent()) && (!filledTiles.contains(pointed))) {
-                            if (Arrays.asList(((FillableCell)cells[pointed.row][pointed.col]).getPipe().get().getConnections()).contains(pointedDirection.getOpposite())) {
-                                ((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().setFilled();
-                                filledTiles.add(pointed);
+                for (int d=1; d<distance; ++d) {
+                    for (Coordinate filledCoord : filledTiles) {
+                        for (Direction pointedDirection : ((FillableCell) cells[filledCoord.row][filledCoord.col]).getPipe().get().getConnections()) {
+                            offset = pointedDirection.getOffset();
+                            pointed = filledCoord.add(offset);
+                            if (cells[pointed.row][pointed.col] instanceof FillableCell && (((FillableCell) cells[pointed.row][pointed.col]).getPipe().isPresent()) && (!filledTiles.contains(pointed))) {
+                                if (Arrays.asList(((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().getConnections()).contains(pointedDirection.getOpposite())) {
+                                    if (!((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().getFilled())
+                                        ((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().setFilled();
+                                    filledTiles.add(pointed);
+                                }
                             }
                         }
                     }
                 }
             }
         }
+        postFilledTiles = filledTiles.size();
     }
 
     /**
@@ -361,6 +369,6 @@ public class Map {
      */
     public boolean hasLost() {
         // TODO
-        return false;
+        return (prevFilledTiles==postFilledTiles);
     }
 }

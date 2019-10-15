@@ -180,7 +180,7 @@ public class Game {
      */
     public boolean hasLost() {
         // TODO
-        return (map.hasLost());
+        return (map.hasLost() && (delayBar.distance()!=0));
     }
 
     /**
