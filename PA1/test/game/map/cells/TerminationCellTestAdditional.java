@@ -15,6 +15,12 @@ public class TerminationCellTestAdditional {
 
     private TerminationCell cell = null;
 
+    /**
+     * Tests whether can correctly set a given {@link FillableCell} to be filled.
+     * <p>
+     * Succeeds if the {@link FillableCell} is correctly filled.
+     * </p>
+     */
     @Test
     void givenCell_whenSetFilled_assertCorrectisFilled() {
         cell = new TerminationCell(DEFAULT_COORD, DEFAULT_DIR, DEFAULT_TYPE);

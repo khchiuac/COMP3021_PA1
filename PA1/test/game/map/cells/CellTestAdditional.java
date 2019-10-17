@@ -12,6 +12,12 @@ public class CellTestAdditional {
 
     private Cell cell = null;
 
+    /**
+     * Tests whether can correctly create a {@link FillableCell} when given the corresponding character.
+     * <p>
+     * Succeeds if the {@link FillableCell} is correctly constructed.
+     * </p>
+     */
     @Test
     void givenFillableCellChar_whenCreateCellFromCharWithTerminationType_assertCorrectType() {
         cell = Cell.fromChar('.', DEFAULT_COORDINATE, TerminationCell.Type.SOURCE);

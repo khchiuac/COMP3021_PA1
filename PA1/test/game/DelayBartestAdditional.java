@@ -15,6 +15,12 @@ public class DelayBartestAdditional {
     @AfterEach
     void teardown() {bar = null;}
 
+    /**
+     * Tests whether a {@link DelayBar} can correctly return the number of rounds to wait before the water starts to flow.
+     * <p>
+     * Succeeds if the correctly number of rounds to wait before the water starts to flow is returned.
+     * </p>
+     */
     @Test
     void givenDelayBar_ifCountDown_assertDistance() {
         bar.countdown(); // countDown once
