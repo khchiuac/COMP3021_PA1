@@ -325,6 +325,8 @@ public class Map {
             }
             if (distance>1) { // loop through all the filled tiles
                 for (int d=1; d<distance; ++d) {
+                    int filledTilesSize = filledTiles.size();
+                    final Set<Coordinate> wantedFilledTiles = new HashSet<>();
                     for (Coordinate filledCoord : filledTiles) {
                         for (Direction pointedDirection : ((FillableCell) cells[filledCoord.row][filledCoord.col]).getPipe().get().getConnections()) {
                             offset = pointedDirection.getOffset();
@@ -333,10 +335,13 @@ public class Map {
                                 if (Arrays.asList(((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().getConnections()).contains(pointedDirection.getOpposite())) {
                                     if (!((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().getFilled())
                                         ((FillableCell) cells[pointed.row][pointed.col]).getPipe().get().setFilled();
-                                    filledTiles.add(pointed);
+                                    wantedFilledTiles.add(pointed);
                                 }
                             }
                         }
+                    }
+                    for (Coordinate wantedfilledCoord : wantedFilledTiles) {
+                        filledTiles.add(wantedfilledCoord);
                     }
                 }
             }
