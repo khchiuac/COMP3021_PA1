@@ -1,10 +1,10 @@
 <component name="libraryTable">
   <library name="PA1 Obfuscated">
     <CLASSES>
+      <root url="jar://$PROJECT_DIR$/PA1 Obfuscated/PA1_obfuscated_windows.jar!/" />
       <root url="jar://$PROJECT_DIR$/PA1 Obfuscated/PA1_obfuscated.jar!/" />
       <root url="jar://$PROJECT_DIR$/PA1 Obfuscated/PA1_windows_v2_obfuscated.jar!/" />
       <root url="jar://$PROJECT_DIR$/PA1 Obfuscated/PA1_v2_obfuscated.jar!/" />
-      <root url="jar://$PROJECT_DIR$/PA1 Obfuscated/PA1_obfuscated_windows.jar!/" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />
