@@ -17,6 +17,7 @@ import java.util.*;
  * Map of the game.
  */
 public class Map {
+    // if ConcurrentUpdateException, see fillTiles() function in see class
 
     private final int rows;
     private final int cols;
