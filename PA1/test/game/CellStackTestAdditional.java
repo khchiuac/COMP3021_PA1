@@ -9,8 +9,6 @@ import util.Coordinate;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.ArrayList;
-
 public class CellStackTestAdditional {
     private CellStack stack = null;
     private FillableCell cell = null;
@@ -33,7 +31,7 @@ public class CellStackTestAdditional {
     }
 
     @AfterEach
-    void teardown() {
+    void tearDown() {
         stack = null;
         cell = null;
     }
